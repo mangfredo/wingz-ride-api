@@ -24,6 +24,18 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = "rides.User"
 
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rides.permissions.IsAdminUser",
+    ],
+    "DEFAULT_PAGINATION_CLASS": "rides.pagination.StandardPagination",
+    "PAGE_SIZE": 10,
+}
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
